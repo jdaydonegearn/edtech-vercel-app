@@ -53,7 +53,7 @@ export interface BorrowRequest {
   studentName: string;
   studentId: string;
   phone: string;
-  purpose: string; // e.g. 'ใช้ในงานส่วนตัว (Personal Use)', 'ทำโปรเจกต์วิชา DCD201'
+  purpose: string; // e.g. 'งานส่วนตัว', 'งานของโรงเรียน', 'งานรายวิชา', 'งานของ ED-TECH'
   items: BorrowedItemSummary[];
   startDate: string; // YYYY-MM-DD
   endDate: string;   // YYYY-MM-DD
@@ -69,6 +69,15 @@ export interface BorrowRequest {
   archivedAt?: string;
   isArchived?: boolean;
 }
+
+export const BORROW_PURPOSES = [
+  'งานส่วนตัว',
+  'งานของโรงเรียน',
+  'งานรายวิชา',
+  'งานของ ED-TECH',
+] as const;
+
+export type BorrowPurpose = (typeof BORROW_PURPOSES)[number];
 
 export type UserRole = 'user' | 'admin';
 
