@@ -91,8 +91,7 @@ export const OrgChartView: React.FC = () => {
             <Users className="w-4 h-4" />
             <span>Organization Chart</span>
           </div>
-          <h1 className="text-2xl font-black mt-1">ผังองค์กรและทำเนียบสมาชิก ED-TECH</h1>
-          <p className="text-xs text-slate-400 mt-1">รายนามคณะกรรมการ ทีมงานช่างภาพ และฝ่ายเทคนิคโสตทัศนูปกรณ์ โรงเรียนวิสุทธรังษี</p>
+          <h1 className="text-2xl font-black mt-1">รายชื่อสมาชิก</h1>
         </div>
 
         {isSuperAdmin && (
@@ -159,10 +158,10 @@ export const OrgChartView: React.FC = () => {
                 <img
                   src={member.photoUrl}
                   alt={member.name}
-                  className="w-24 h-24 rounded-2xl object-cover border-2 border-slate-100 shadow-inner"
+                  className="w-24 aspect-[4/3] rounded-2xl object-cover border-2 border-slate-100 shadow-inner"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center font-black text-2xl border-2 border-slate-100">
+                <div className="w-24 aspect-[4/3] rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center font-black text-2xl border-2 border-slate-100">
                   <User className="w-10 h-10" />
                 </div>
               )}
