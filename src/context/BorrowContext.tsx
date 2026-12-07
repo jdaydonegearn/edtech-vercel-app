@@ -808,11 +808,19 @@ export const BorrowProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [activeTab, setActiveTab] = useState<string>('calendar'); // 'calendar' | 'catalog' | 'dashboard' | 'news' | 'admin'
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   
-  // Date states (Default today = 2026-08-09 to match screenshot august 2026 timeline)
-  const [selectedDate, setSelectedDate] = useState<string>('2026-08-09');
+  // Date states (Default to current date)
+  const getCurrentDateStr = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  const [selectedDate, setSelectedDate] = useState<string>(getCurrentDateStr());
   const [periodFilter, setPeriodFilter] = useState<{ startDate: string; endDate: string }>({
-    startDate: '2026-08-09',
-    endDate: '2026-08-09',
+    startDate: getCurrentDateStr(),
+    endDate: getCurrentDateStr(),
   });
 
   const [searchQuery, setSearchQuery] = useState<string>('');
